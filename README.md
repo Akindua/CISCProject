@@ -23,3 +23,6 @@ I am most proud of successfully integrating real-time visual feedback and color-
 1. Ensure Python 3 is installed on your system. 
 2. Clone or download this repository. 
 3. Open your terminal/command prompt inside the project folder and install dependencies: ```bash pip install streamlit matplotlib
+4. Run the application:
+   ```bash
+   streamlit run app.py
