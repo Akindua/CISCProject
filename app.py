@@ -19,7 +19,11 @@ input_mode = st.sidebar.radio("Data Input Method", ["Generate Random Array", "Cu
 
 if input_mode == "Generate Random Array":
     array_size = st.sidebar.slider("Array Size", min_value=5, max_value=25, value=12)
-    if "data" not in st.session_state or st.sidebar.button("Generate New Array"):
+    if (
+        "data" not in st.session_state
+        or len(st.session_state.data) != array_size
+        or st.sidebar.button("Generate New Array")
+    ):
         st.session_state.data = [random.randint(5, 100) for _ in range(array_size)]
     arr = st.session_state.data.copy()
 else:
@@ -274,7 +278,7 @@ function binary_search(arr, target):
         mid = (low + high) // 2
         if arr[mid] == target:
             return mid
-        elif data[mid] < target:
+        elif arr[mid] < target:
             low = mid + 1
         else:
             high = mid - 1
