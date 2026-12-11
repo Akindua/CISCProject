@@ -1,2 +1,3 @@
-streamlit
-matplotlib
+```text
+  streamlit
+  matplotlib
